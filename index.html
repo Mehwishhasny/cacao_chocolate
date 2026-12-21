@@ -1,0 +1,546 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#243eb8" />
+    <meta
+      name="description"
+      content="Explore CACAO chocolates, gifts and festive collections."
+    />
+    <title>Bite into joy | CACAO</title>
+    <link rel="icon" href="assets/icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="store.css" />
+    <script defer src="catalog.js"></script>
+    <script defer src="store.js"></script>
+    <script defer src="main.js?v=3"></script>
+    <link rel="stylesheet" href="reveal.css?v=3" />
+    <script defer src="reveal.js?v=3"></script>
+  </head>
+  <body id="top">
+    <div class="page-progress" aria-hidden="true"><i></i></div>
+    <header class="nav store-nav">
+      <a class="brand" href="index.html" aria-label="CACAO home"
+        >cacao<span class="brand-dot">.</span></a
+      ><button
+        class="mobile-menu"
+        id="menuToggle"
+        aria-expanded="false"
+        aria-controls="siteNav"
+      >
+        Menu <span>+</span>
+      </button>
+      <nav id="siteNav" aria-label="Main navigation">
+        <a href="index.html" aria-current="page">Home</a
+        ><a href="collection.html">Collection</a
+        ><a href="festive.html">Festive</a><a href="gifting.html">Gifting</a
+        ><a href="about.html">Our story</a><a href="contact.html">Contact</a>
+      </nav>
+      <button class="cart-open" id="bagOpen">Bag <b id="bagCount">0</b></button>
+    </header>
+    <main>
+      <section aria-labelledby="heroTitle" class="poster">
+        <div class="poster-top">
+          <span>THE GOOD MOOD CHOCOLATE CLUB</span><span>THE COLLECTION</span>
+        </div>
+        <h1 id="heroTitle">
+          BITE INTO <span>JOY<span class="dot">.</span></span>
+        </h1>
+        <div class="poster-stage">
+          <figure class="poster-image">
+            <img
+              alt="Dark chocolate snapping into pieces amid cocoa dust"
+              fetchpriority="high"
+              src="assets/hero.webp"
+            />
+            <div aria-hidden="true" class="hero-shine"></div>
+            <div class="poster-photo-caption">BIG FLAVOUR. LITTLE MOMENTS.</div>
+          </figure>
+          <div class="poster-ticket">
+            <span class="ticket-kicker">THE CACAO CLUB</span>
+            <p>Life tastes<br />better with<br />chocolate.</p>
+            <a aria-label="Shop chocolate" class="round-link" href="#shop">↗</a>
+          </div>
+          <div class="poster-label">
+            <b>72%</b><span>DARK<br />CHOCOLATE</span>
+          </div>
+        </div>
+        <div class="poster-bottom">
+          <p>Indulgence is a good idea.</p>
+          <a href="#shop">FIND YOUR BITE <span>↓</span></a>
+        </div>
+      </section>
+      <section class="announcement" aria-label="Store announcements">
+        <div class="announce-inner">
+          <button
+            type="button"
+            id="announcePrev"
+            class="announce-arrow"
+            aria-label="Previous announcement"
+          >
+            ←
+          </button>
+          <div class="announce-window" id="announceWindow">
+            <div id="announceSlide" class="announce-slide">
+              <span class="announce-kicker">WELCOME OFFER</span
+              ><span class="announce-message">20% off your first order.</span
+              ><button class="announce-link" type="button" data-welcome>
+                Reveal your code <span aria-hidden="true">↗</span>
+              </button>
+            </div>
+          </div>
+          <button
+            type="button"
+            id="announceNext"
+            class="announce-arrow"
+            aria-label="Next announcement"
+          >
+            →</button
+          ><button
+            type="button"
+            id="announcePause"
+            class="announce-pause"
+            aria-label="Pause announcements"
+            aria-pressed="false"
+          >
+            Ⅱ
+          </button>
+        </div>
+      </section>
+      <section class="shop" id="shop">
+        <div class="section-top">
+          <div>
+            <span class="tag">THE CHOCOLATE SHOP</span>
+            <h2>Pick your<br /><span>pleasure.</span></h2>
+          </div>
+          <div class="shop-controls">
+            <p>Three very good reasons to take a break.</p>
+            <a class="inline-shop" href="collection.html"
+              >View all chocolates ↗</a
+            >
+            <div class="arrow-group">
+              <button aria-label="Previous chocolate" id="prev">←</button
+              ><button aria-label="Next chocolate" id="next">→</button>
+            </div>
+          </div>
+        </div>
+        <div
+          aria-label="Chocolate collection"
+          class="rail"
+          id="rail"
+          tabindex="0"
+        >
+          <article class="flavour dark" data-product="dark">
+            <button
+              class="home-quick"
+              data-quick="dark"
+              aria-label="Quick view Dark Obsession"
+            >
+              Quick view ↗
+            </button>
+            <div class="flavour-meta">
+              <span>BOLD</span><span>72% COCOA</span>
+            </div>
+            <div class="flavour-image">
+              <img
+                alt="Rich broken dark chocolate slabs"
+                src="assets/dark.webp"
+              />
+            </div>
+            <div class="flavour-name">
+              <h3>Dark<br />Obsession</h3>
+              <button aria-label="Add Dark Obsession to bag" data-add="dark">
+                +
+              </button>
+            </div>
+            <div class="flavour-foot">
+              <span>80 g • Dark chocolate</span><b>AED 39</b>
+            </div>
+          </article>
+          <article class="flavour hazelnut" data-product="hazelnut">
+            <button
+              class="home-quick"
+              data-quick="hazelnut"
+              aria-label="Quick view Hazelnut Affair"
+            >
+              Quick view ↗
+            </button>
+            <div class="flavour-meta">
+              <span>SMOOTH</span><span>ROASTED NUTS</span>
+            </div>
+            <div class="flavour-image">
+              <img
+                alt="Milk chocolate pralines with roasted hazelnut centres"
+                src="assets/hazelnut.webp"
+              />
+            </div>
+            <div class="flavour-name">
+              <h3>Hazelnut<br />Affair</h3>
+              <button
+                aria-label="Add Hazelnut Affair to bag"
+                data-add="hazelnut"
+              >
+                +
+              </button>
+            </div>
+            <div class="flavour-foot">
+              <span>80 g • Milk chocolate</span><b>AED 45</b>
+            </div>
+          </article>
+          <article class="flavour pistachio" data-product="pistachio">
+            <button
+              class="home-quick"
+              data-quick="pistachio"
+              aria-label="Quick view Pistachio Velvet"
+            >
+              Quick view ↗
+            </button>
+            <div class="flavour-meta">
+              <span>CRUNCHY</span><span>PISTACHIO CREAM</span>
+            </div>
+            <div class="flavour-image">
+              <img
+                alt="Chocolate pieces with creamy green pistachio filling"
+                src="assets/pistachio.webp"
+              />
+            </div>
+            <div class="flavour-name">
+              <h3>Pistachio<br />Velvet</h3>
+              <button
+                aria-label="Add Pistachio Velvet to bag"
+                data-add="pistachio"
+              >
+                +
+              </button>
+            </div>
+            <div class="flavour-foot">
+              <span>80 g • Pistachio chocolate</span><b>AED 49</b>
+            </div>
+          </article>
+        </div>
+        <div class="rail-foot">
+          <div class="rail-progress"><span id="railProgress"></span></div>
+          <span>SWIPE TO EXPLORE ↔</span>
+        </div>
+      </section>
+      <section class="season-teaser enter-view">
+        <div>
+          <span class="tag">THE FESTIVE EDIT / 2026</span>
+          <h2>GOOD TIDINGS.<br />GREAT CHOCOLATE.</h2>
+          <p>
+            Make the season a little sweeter. Discover gifts for every kind of
+            celebration.
+          </p>
+          <a class="store-btn" href="festive.html">Explore festive gifting ↗</a>
+        </div>
+        <div class="season-teaser-img">
+          <img
+            src="assets/gift.webp"
+            alt="Assorted chocolates in a ribbon-wrapped gift box"
+            loading="lazy"
+          /><span class="season-stamp">JOY<br />TO<br />SHARE.</span>
+        </div>
+      </section>
+      <section class="snap" id="snap">
+        <div class="snap-head">
+          <span class="tag">THE FIRST BITE</span>
+          <h2>THE<br /><span>SNAP.</span></h2>
+          <p>
+            Break the chocolate to discover the delicious centre. Choose a
+            flavour and watch the two pieces separate.
+          </p>
+          <a href="experience.html" class="inline-shop"
+            >Explore the experience ↗</a
+          >
+        </div>
+        <div
+          class="snap-interactive"
+          data-taste="hazelnut"
+          id="snapInteractive"
+        >
+          <div class="snap-top">
+            <span>WHAT'S INSIDE?</span>
+            <div aria-label="Choose flavour" class="taste-tabs">
+              <button aria-pressed="true" data-taste="hazelnut">Hazelnut</button
+              ><button aria-pressed="false" data-taste="pistachio">
+                Pistachio</button
+              ><button aria-pressed="false" data-taste="dark">Dark</button>
+            </div>
+          </div>
+          <div class="snap-stage reveal-v2" id="snapStage">
+            <div class="snap-bar" aria-hidden="true">
+              <img
+                class="snap-piece snap-piece-left"
+                src="assets/snap-chocolate.webp"
+                alt=""
+              /><img
+                class="snap-piece snap-piece-right"
+                src="assets/snap-chocolate.webp"
+                alt=""
+              />
+            </div>
+            <details class="snap-disclosure" id="snapDisclosure">
+              <summary class="snap-trigger" id="snapButton">
+                <span class="snap-closed-label">Break to reveal ↗</span
+                ><span class="snap-open-label">Replay snap ↻</span>
+              </summary>
+              <figure class="filling-photo">
+                <img
+                  id="snapReveal"
+                  src="assets/hazelnut.webp"
+                  alt="Hazelnut chocolate cross-section"
+                />
+                <figcaption>
+                  <span>INSIDE THE CHOCOLATE</span
+                  ><strong id="snapCentreLabel">Hazelnut centre</strong>
+                </figcaption>
+              </figure>
+            </details>
+            <div class="snap-crumbs" id="snapCrumbs" aria-hidden="true"></div>
+            <p class="snap-hint" id="snapHint" aria-live="polite">
+              A little chocolate moment.
+            </p>
+          </div>
+          <div class="snap-bottom">
+            <div>
+              <strong id="snapName">Hazelnut Affair</strong>
+              <p id="snapDesc">
+                A roasted hazelnut centre wrapped in silky milk chocolate.
+              </p>
+            </div>
+            <button class="outline" id="snapAdd">
+              Add to bag · AED 45 <span>+</span>
+            </button>
+          </div>
+        </div>
+      </section>
+      <section class="origin" id="craft">
+        <div class="origin-text">
+          <span class="tag">FROM BEAN TO BITE</span>
+          <h2>GOOD<br />THINGS<br />TAKE <span>TIME.</span></h2>
+          <p>
+            It all starts with a cacao pod. The journey to your favourite
+            chocolate is a careful balance of heat, texture and patience.
+          </p>
+          <div
+            aria-label="Chocolate making steps"
+            class="craft-tabs"
+            role="group"
+          >
+            <button aria-pressed="true" data-step="0">Roast <b>↗</b></button
+            ><button aria-pressed="false" data-step="1">Refine <b>↗</b></button
+            ><button aria-pressed="false" data-step="2">Temper <b>↗</b></button>
+          </div>
+        </div>
+        <figure class="origin-art">
+          <img
+            alt="Open cacao pod and cocoa beans"
+            id="craftImage"
+            loading="lazy"
+            src="assets/origin.webp"
+          />
+          <figcaption>
+            <span id="craftNumber">ROASTING</span
+            ><strong id="craftTitle">Bring out the flavour.</strong>
+            <p id="craftDesc">
+              Roasting develops cacao's rich aroma and distinctive character.
+            </p>
+          </figcaption>
+        </figure>
+      </section>
+      <section class="gift" id="box">
+        <div class="gift-banner">
+          <img
+            alt="Chocolate gift box with burgundy ribbon"
+            loading="lazy"
+            src="assets/gift.webp"
+          />
+          <div>
+            <span class="tag">THE GIFT SHOP</span>
+            <h2>BOX OF<br />HAPPINESS.</h2>
+            <p>Some things are too good not to share.</p>
+          </div>
+        </div>
+        <div class="builder">
+          <div class="builder-head">
+            <div>
+              <span class="tag">MAKE IT YOURS</span>
+              <h3>Mix. Match. Gift.</h3>
+            </div>
+            <div aria-label="Choose box size" class="sizes">
+              <button aria-pressed="true" data-size="6">
+                6 pcs <small>AED 69</small></button
+              ><button aria-pressed="false" data-size="12">
+                12 pcs <small>AED 119</small>
+              </button>
+            </div>
+          </div>
+          <div class="builder-body">
+            <div class="fill-panel">
+              <p>Pick chocolates to fill your box.</p>
+              <button class="fill dark" data-fill="dark">
+                <img alt="" src="assets/dark.webp" /><span>Dark Obsession</span
+                ><b>+</b></button
+              ><button class="fill hazelnut" data-fill="hazelnut">
+                <img alt="" src="assets/hazelnut.webp" /><span
+                  >Hazelnut Affair</span
+                ><b>+</b></button
+              ><button class="fill pistachio" data-fill="pistachio">
+                <img alt="" src="assets/pistachio.webp" /><span
+                  >Pistachio Velvet</span
+                ><b>+</b></button
+              ><button class="auto" id="autoFill">Surprise me ↗</button>
+            </div>
+            <div class="tray-panel">
+              <div class="tray-title">
+                <span>YOUR CHOCOLATE BOX</span><b id="boxCount">0 / 6</b>
+              </div>
+              <div
+                aria-label="Chocolate box slots"
+                class="tray"
+                id="boxSlots"
+              ></div>
+              <div class="tray-footer">
+                <span id="boxHelp" role="status">Choose 6 chocolates.</span
+                ><button class="text-btn" id="resetBox">Reset</button>
+              </div>
+              <label class="gift-message"
+                >Gift message <span>(optional)</span
+                ><textarea
+                  id="giftMessage"
+                  maxlength="120"
+                  placeholder="A little something for you..."
+                  rows="2"
+                ></textarea></label
+              ><button class="checkout" disabled="" id="addBox">
+                Add gift box · AED 69 <span>↗</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="mood" id="mood">
+        <span class="tag">ONE LAST QUESTION</span>
+        <h2>What's your<br />chocolate mood?</h2>
+        <div
+          aria-label="Choose your chocolate mood"
+          class="mood-options"
+          role="group"
+        >
+          <button aria-pressed="false" data-mood="dark">
+            Bold &amp; intense</button
+          ><button aria-pressed="false" data-mood="hazelnut">
+            Soft &amp; sweet</button
+          ><button aria-pressed="false" data-mood="pistachio">
+            A little adventurous
+          </button>
+        </div>
+        <div class="mood-result" hidden="" id="moodResult"></div>
+      </section>
+    </main>
+    <footer class="store-footer">
+      <div>
+        <a class="brand" href="index.html"
+          >cacao<span class="brand-dot">.</span></a
+        >
+        <p>Good chocolate. Good mood.</p>
+      </div>
+      <div class="footer-links">
+        <a href="collection.html">All chocolate</a
+        ><a href="festive.html">Festive collections</a
+        ><a href="gifting.html">Build a box</a><a href="about.html">Our story</a
+        ><a href="experience.html">Chocolate experience</a
+        ><a href="contact.html">Contact & FAQ</a
+        ><button class="footer-offer" type="button" data-welcome>
+          First order offer ↗
+        </button>
+      </div>
+      <div>
+        <small>© 2026 CACAO · Concept storefront</small
+        ><a class="footer-top" href="#top">Back to top ↑</a>
+      </div>
+    </footer>
+    <div class="backdrop" id="backdrop" hidden></div>
+    <aside
+      class="drawer"
+      id="drawer"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Shopping bag"
+      hidden
+    >
+      <div class="drawer-head">
+        <h2>Your bag.</h2>
+        <button id="bagClose" aria-label="Close shopping bag">×</button>
+      </div>
+      <div id="bagItems" class="bag-items"></div>
+      <div class="bag-total">
+        <span>Subtotal</span><b id="bagTotal">AED 0</b>
+      </div>
+      <div class="drawer-promo" id="drawerPromo" hidden>
+        <span>SWEET20 · 20% off</span><b id="drawerDiscount">− AED 0</b>
+      </div>
+      <div class="bag-total drawer-final" id="drawerFinalRow" hidden>
+        <span>Total</span><b id="drawerFinal">AED 0</b>
+      </div>
+      <a id="checkoutLink" class="checkout" href="checkout.html"
+        >Review bag <span>↗</span></a
+      ><button id="continueShopping" class="outline">Keep exploring</button>
+    </aside>
+    <div id="toast" role="status" class="toast"></div>
+    <dialog class="quick-dialog" id="quickDialog" aria-labelledby="quickTitle">
+      <button
+        class="modal-close"
+        id="quickClose"
+        aria-label="Close product preview"
+      >
+        ×
+      </button>
+      <div id="quickContent"></div>
+    </dialog>
+    <dialog
+      class="welcome-dialog"
+      id="welcomeDialog"
+      aria-labelledby="welcomeTitle"
+      aria-describedby="welcomeDescription"
+    >
+      <button
+        class="welcome-close"
+        id="welcomeClose"
+        type="button"
+        aria-label="Close welcome offer"
+      >
+        ×
+      </button>
+      <div class="welcome-photo">
+        <img
+          src="assets/gift.webp"
+          alt="Assorted chocolate bonbons in a ribbon-wrapped gift box"
+        /><span class="welcome-photo-caption"
+          >A LITTLE SOMETHING FROM CACAO.</span
+        >
+      </div>
+      <div class="welcome-copy">
+        <span class="welcome-kicker">A TREAT FOR NEW CUSTOMERS</span>
+        <h2 id="welcomeTitle">A sweet<br /><em>surprise.</em></h2>
+        <div class="welcome-discount">20% <span>OFF</span></div>
+        <p id="welcomeDescription">
+          Your first chocolate order just got a little sweeter. Use the code
+          below at checkout.
+        </p>
+        <div class="welcome-code">
+          <strong>SWEET20</strong
+          ><button type="button" id="copyOffer">Copy code</button>
+        </div>
+        <button class="welcome-claim" id="claimOffer" type="button">
+          Claim my 20% off <span aria-hidden="true">↗</span></button
+        ><button class="welcome-decline" id="declineOffer" type="button">
+          Maybe later</button
+        ><small class="welcome-terms"
+          >First order offer. One use per customer in a live store.</small
+        ><span id="welcomeStatus" class="sr-only" role="status"></span>
+      </div>
+    </dialog>
+  </body>
+</html>

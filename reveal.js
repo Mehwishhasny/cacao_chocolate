@@ -1,0 +1,13 @@
+/* Native summary opens the photo even without JavaScript. This script adds selection and replay. */
+(()=>{const get=id=>document.getElementById(id),d=get('snapDisclosure');if(!d)return;
+const stage=get('snapStage'),trigger=get('snapButton'),photo=get('snapReveal'),hint=get('snapHint'),crumbs=get('snapCrumbs');const tabs=[...document.querySelectorAll('button[data-taste]')];
+const data={hazelnut:{name:'Hazelnut Affair',label:'Hazelnut centre',desc:'A roasted hazelnut centre wrapped in silky milk chocolate.',price:45},pistachio:{name:'Pistachio Crush',label:'Pistachio centre',desc:'Smooth chocolate with a rich pistachio centre.',price:49},dark:{name:'Dark Obsession',label:'Rich dark chocolate',desc:'Deep, bittersweet 72% dark chocolate with a satisfying snap.',price:39}};
+let selected='hazelnut',replay=0,crumbTimer=0;const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
+Object.keys(data).forEach(key=>{const im=new Image();im.src='assets/'+key+'.webp'});
+function clearCrumbs(){clearTimeout(crumbTimer);crumbs.replaceChildren()}
+function sprinkle(){clearCrumbs();if(reducedMotion)return;for(let i=0;i<22;i++){const el=document.createElement('i');el.className='crumb';el.style.setProperty('--w',4+Math.random()*7+'px');el.style.setProperty('--x',(Math.random()-.5)*Math.min(stage.clientWidth*.8,420)+'px');el.style.setProperty('--y',(Math.random()-.4)*140+'px');el.style.setProperty('--r',(Math.random()-.5)*700+'deg');crumbs.append(el)}crumbTimer=setTimeout(clearCrumbs,1100)}
+function update(){const item=data[selected];let p=item;try{p=products[selected]||item}catch(e){}photo.src='assets/'+selected+'.webp';photo.alt=item.label+' — chocolate cross-section';get('snapCentreLabel').textContent=item.label;get('snapName').textContent=p.name;get('snapDesc').textContent=p.desc;get('snapAdd').textContent='Add to bag · AED '+p.price+' +';tabs.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.taste===selected)));hint.textContent=d.open?'Discover '+item.label.toLowerCase()+'.':'A little chocolate moment.'}
+d.addEventListener('toggle',()=>{hint.textContent=d.open?'Discover '+data[selected].label.toLowerCase()+'.':'A little chocolate moment.';if(d.open)sprinkle();else clearCrumbs()});
+trigger.addEventListener('click',e=>{if(d.open){e.preventDefault();clearTimeout(replay);d.open=false;replay=setTimeout(()=>{d.open=true},reducedMotion?20:450)}});
+tabs.forEach(b=>b.addEventListener('click',()=>{if(!data[b.dataset.taste])return;clearTimeout(replay);selected=b.dataset.taste;d.open=false;update()}));
+get('snapAdd').addEventListener('click',()=>{if(typeof add==='function')add(selected)});update();})();

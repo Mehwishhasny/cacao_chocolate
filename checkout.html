@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#243eb8" />
+    <meta
+      name="description"
+      content="Explore CACAO chocolates, gifts and festive collections."
+    />
+    <title>Review your bag | CACAO</title>
+    <link rel="icon" href="assets/icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="store.css" />
+    <script defer src="catalog.js"></script>
+    <script defer src="store.js"></script>
+  </head>
+  <body id="top">
+    <div class="page-progress" aria-hidden="true"><i></i></div>
+    <header class="nav store-nav">
+      <a class="brand" href="index.html" aria-label="CACAO home"
+        >cacao<span class="brand-dot">.</span></a
+      ><button
+        class="mobile-menu"
+        id="menuToggle"
+        aria-expanded="false"
+        aria-controls="siteNav"
+      >
+        Menu <span>+</span>
+      </button>
+      <nav id="siteNav" aria-label="Main navigation">
+        <a href="index.html">Home</a><a href="collection.html">Collection</a
+        ><a href="festive.html">Festive</a><a href="gifting.html">Gifting</a
+        ><a href="about.html">Our story</a><a href="contact.html">Contact</a>
+      </nav>
+      <button class="cart-open" id="bagOpen">Bag <b id="bagCount">0</b></button>
+    </header>
+    <main>
+      <section class="page-intro lilac-intro">
+        <span class="tag">ONE MORE LITTLE THING</span>
+        <h1>Your sweet<br />selection.</h1>
+        <p>Review your chocolates and gifts.</p>
+      </section>
+      <section class="checkout-layout">
+        <div>
+          <h2>Bag summary</h2>
+          <div id="checkoutItems"></div>
+        </div>
+        <aside>
+          <h2>Order preview</h2>
+          <div class="bag-total">
+            <span>Subtotal</span><b id="checkoutTotal">AED 0</b>
+          </div>
+          <form id="promoForm" class="promo-form">
+            <label for="promoInput">Have a discount code?</label>
+            <div>
+              <input
+                id="promoInput"
+                type="text"
+                placeholder="Enter code"
+                maxlength="32"
+                autocomplete="off"
+                spellcheck="false"
+              /><button type="submit">Apply</button>
+            </div>
+            <p id="promoStatus" role="status"></p>
+          </form>
+          <div class="discount-summary" id="checkoutDiscountRow" hidden>
+            <span>Welcome discount (20%)</span
+            ><b id="checkoutDiscount">− AED 0</b
+            ><button id="removePromo" type="button">Remove</button>
+          </div>
+          <div class="bag-total checkout-final">
+            <span>Total</span><b id="checkoutFinal">AED 0</b>
+          </div>
+          <p>
+            This is a concept storefront. No payment, delivery or actual order
+            is processed.
+          </p>
+          <button class="store-btn" id="previewOrder">Preview order ↗</button>
+          <div id="orderResult" role="status" hidden></div>
+          <a href="collection.html" class="inline-shop">Continue shopping ↗</a>
+        </aside>
+      </section>
+    </main>
+    <footer class="store-footer">
+      <div>
+        <a class="brand" href="index.html"
+          >cacao<span class="brand-dot">.</span></a
+        >
+        <p>Good chocolate. Good mood.</p>
+      </div>
+      <div class="footer-links">
+        <a href="collection.html">All chocolate</a
+        ><a href="festive.html">Festive collections</a
+        ><a href="gifting.html">Build a box</a><a href="about.html">Our story</a
+        ><a href="experience.html">Chocolate experience</a
+        ><a href="contact.html">Contact & FAQ</a
+        ><button class="footer-offer" type="button" data-welcome>
+          First order offer ↗
+        </button>
+      </div>
+      <div>
+        <small>© 2026 CACAO · Concept storefront</small
+        ><a class="footer-top" href="#top">Back to top ↑</a>
+      </div>
+    </footer>
+    <div class="backdrop" id="backdrop" hidden></div>
+    <aside
+      class="drawer"
+      id="drawer"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Shopping bag"
+      hidden
+    >
+      <div class="drawer-head">
+        <h2>Your bag.</h2>
+        <button id="bagClose" aria-label="Close shopping bag">×</button>
+      </div>
+      <div id="bagItems" class="bag-items"></div>
+      <div class="bag-total">
+        <span>Subtotal</span><b id="bagTotal">AED 0</b>
+      </div>
+      <div class="drawer-promo" id="drawerPromo" hidden>
+        <span>SWEET20 · 20% off</span><b id="drawerDiscount">− AED 0</b>
+      </div>
+      <div class="bag-total drawer-final" id="drawerFinalRow" hidden>
+        <span>Total</span><b id="drawerFinal">AED 0</b>
+      </div>
+      <a id="checkoutLink" class="checkout" href="checkout.html"
+        >Review bag <span>↗</span></a
+      ><button id="continueShopping" class="outline">Keep exploring</button>
+    </aside>
+    <div id="toast" role="status" class="toast"></div>
+    <dialog class="quick-dialog" id="quickDialog" aria-labelledby="quickTitle">
+      <button
+        class="modal-close"
+        id="quickClose"
+        aria-label="Close product preview"
+      >
+        ×
+      </button>
+      <div id="quickContent"></div>
+    </dialog>
+    <dialog
+      class="welcome-dialog"
+      id="welcomeDialog"
+      aria-labelledby="welcomeTitle"
+      aria-describedby="welcomeDescription"
+    >
+      <button
+        class="welcome-close"
+        id="welcomeClose"
+        type="button"
+        aria-label="Close welcome offer"
+      >
+        ×
+      </button>
+      <div class="welcome-photo">
+        <img
+          src="assets/gift.webp"
+          alt="Assorted chocolate bonbons in a ribbon-wrapped gift box"
+        /><span class="welcome-photo-caption"
+          >A LITTLE SOMETHING FROM CACAO.</span
+        >
+      </div>
+      <div class="welcome-copy">
+        <span class="welcome-kicker">A TREAT FOR NEW CUSTOMERS</span>
+        <h2 id="welcomeTitle">A sweet<br /><em>surprise.</em></h2>
+        <div class="welcome-discount">20% <span>OFF</span></div>
+        <p id="welcomeDescription">
+          Your first chocolate order just got a little sweeter. Use the code
+          below at checkout.
+        </p>
+        <div class="welcome-code">
+          <strong>SWEET20</strong
+          ><button type="button" id="copyOffer">Copy code</button>
+        </div>
+        <button class="welcome-claim" id="claimOffer" type="button">
+          Claim my 20% off <span aria-hidden="true">↗</span></button
+        ><button class="welcome-decline" id="declineOffer" type="button">
+          Maybe later</button
+        ><small class="welcome-terms"
+          >First order offer. One use per customer in a live store.</small
+        ><span id="welcomeStatus" class="sr-only" role="status"></span>
+      </div>
+    </dialog>
+  </body>
+</html>

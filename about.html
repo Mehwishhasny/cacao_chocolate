@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#243eb8" />
+    <meta
+      name="description"
+      content="Explore CACAO chocolates, gifts and festive collections."
+    />
+    <title>Our story | CACAO</title>
+    <link rel="icon" href="assets/icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="store.css" />
+    <script defer src="catalog.js"></script>
+    <script defer src="store.js"></script>
+    <script defer src="main.js"></script>
+  </head>
+  <body id="top">
+    <div class="page-progress" aria-hidden="true"><i></i></div>
+    <header class="nav store-nav">
+      <a class="brand" href="index.html" aria-label="CACAO home"
+        >cacao<span class="brand-dot">.</span></a
+      ><button
+        class="mobile-menu"
+        id="menuToggle"
+        aria-expanded="false"
+        aria-controls="siteNav"
+      >
+        Menu <span>+</span>
+      </button>
+      <nav id="siteNav" aria-label="Main navigation">
+        <a href="index.html">Home</a><a href="collection.html">Collection</a
+        ><a href="festive.html">Festive</a><a href="gifting.html">Gifting</a
+        ><a href="about.html" aria-current="page">Our story</a
+        ><a href="contact.html">Contact</a>
+      </nav>
+      <button class="cart-open" id="bagOpen">Bag <b id="bagCount">0</b></button>
+    </header>
+    <main>
+      <section class="about-hero">
+        <div>
+          <span class="tag">THE CACAO PHILOSOPHY</span>
+          <h1>Good mood.<br />Good food.</h1>
+          <p>
+            Chocolate should be a little escape from the everyday. CACAO is a
+            concept brand built around flavour, colour and moments worth
+            sharing.
+          </p>
+          <a class="store-btn" href="collection.html">Meet the chocolate ↗</a>
+        </div>
+        <img src="assets/origin.webp" alt="Cacao pods and roasted beans" />
+      </section>
+      <section class="origin" id="craft">
+        <div class="origin-text">
+          <span class="tag">FROM BEAN TO BITE</span>
+          <h2>GOOD<br />THINGS<br />TAKE <span>TIME.</span></h2>
+          <p>
+            It all starts with a cacao pod. The journey to your favourite
+            chocolate is a careful balance of heat, texture and patience.
+          </p>
+          <div
+            aria-label="Chocolate making steps"
+            class="craft-tabs"
+            role="group"
+          >
+            <button aria-pressed="true" data-step="0">Roast <b>↗</b></button
+            ><button aria-pressed="false" data-step="1">Refine <b>↗</b></button
+            ><button aria-pressed="false" data-step="2">Temper <b>↗</b></button>
+          </div>
+        </div>
+        <figure class="origin-art">
+          <img
+            alt="Open cacao pod and cocoa beans"
+            id="craftImage"
+            loading="lazy"
+            src="assets/origin.webp"
+          />
+          <figcaption>
+            <span id="craftNumber">ROASTING</span
+            ><strong id="craftTitle">Bring out the flavour.</strong>
+            <p id="craftDesc">
+              Roasting develops cacao's rich aroma and distinctive character.
+            </p>
+          </figcaption>
+        </figure>
+      </section>
+      <section class="values-grid">
+        <article>
+          <span>FLAVOUR</span>
+          <h2>Bold by nature.</h2>
+          <p>
+            Three distinctive signature flavours, from dark cocoa to nutty,
+            creamy centres.
+          </p>
+        </article>
+        <article>
+          <span>JOY</span>
+          <h2>Made to share.</h2>
+          <p>Good moments are even better with a box of chocolate.</p>
+        </article>
+        <article>
+          <span>CREATIVITY</span>
+          <h2>Never ordinary.</h2>
+          <p>
+            Playful packaging, expressive colours and a little surprise in every
+            collection.
+          </p>
+        </article>
+      </section>
+    </main>
+    <footer class="store-footer">
+      <div>
+        <a class="brand" href="index.html"
+          >cacao<span class="brand-dot">.</span></a
+        >
+        <p>Good chocolate. Good mood.</p>
+      </div>
+      <div class="footer-links">
+        <a href="collection.html">All chocolate</a
+        ><a href="festive.html">Festive collections</a
+        ><a href="gifting.html">Build a box</a><a href="about.html">Our story</a
+        ><a href="experience.html">Chocolate experience</a
+        ><a href="contact.html">Contact & FAQ</a
+        ><button class="footer-offer" type="button" data-welcome>
+          First order offer ↗
+        </button>
+      </div>
+      <div>
+        <small>© 2026 CACAO · Concept storefront</small
+        ><a class="footer-top" href="#top">Back to top ↑</a>
+      </div>
+    </footer>
+    <div class="backdrop" id="backdrop" hidden></div>
+    <aside
+      class="drawer"
+      id="drawer"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Shopping bag"
+      hidden
+    >
+      <div class="drawer-head">
+        <h2>Your bag.</h2>
+        <button id="bagClose" aria-label="Close shopping bag">×</button>
+      </div>
+      <div id="bagItems" class="bag-items"></div>
+      <div class="bag-total">
+        <span>Subtotal</span><b id="bagTotal">AED 0</b>
+      </div>
+      <div class="drawer-promo" id="drawerPromo" hidden>
+        <span>SWEET20 · 20% off</span><b id="drawerDiscount">− AED 0</b>
+      </div>
+      <div class="bag-total drawer-final" id="drawerFinalRow" hidden>
+        <span>Total</span><b id="drawerFinal">AED 0</b>
+      </div>
+      <a id="checkoutLink" class="checkout" href="checkout.html"
+        >Review bag <span>↗</span></a
+      ><button id="continueShopping" class="outline">Keep exploring</button>
+    </aside>
+    <div id="toast" role="status" class="toast"></div>
+    <dialog class="quick-dialog" id="quickDialog" aria-labelledby="quickTitle">
+      <button
+        class="modal-close"
+        id="quickClose"
+        aria-label="Close product preview"
+      >
+        ×
+      </button>
+      <div id="quickContent"></div>
+    </dialog>
+    <dialog
+      class="welcome-dialog"
+      id="welcomeDialog"
+      aria-labelledby="welcomeTitle"
+      aria-describedby="welcomeDescription"
+    >
+      <button
+        class="welcome-close"
+        id="welcomeClose"
+        type="button"
+        aria-label="Close welcome offer"
+      >
+        ×
+      </button>
+      <div class="welcome-photo">
+        <img
+          src="assets/gift.webp"
+          alt="Assorted chocolate bonbons in a ribbon-wrapped gift box"
+        /><span class="welcome-photo-caption"
+          >A LITTLE SOMETHING FROM CACAO.</span
+        >
+      </div>
+      <div class="welcome-copy">
+        <span class="welcome-kicker">A TREAT FOR NEW CUSTOMERS</span>
+        <h2 id="welcomeTitle">A sweet<br /><em>surprise.</em></h2>
+        <div class="welcome-discount">20% <span>OFF</span></div>
+        <p id="welcomeDescription">
+          Your first chocolate order just got a little sweeter. Use the code
+          below at checkout.
+        </p>
+        <div class="welcome-code">
+          <strong>SWEET20</strong
+          ><button type="button" id="copyOffer">Copy code</button>
+        </div>
+        <button class="welcome-claim" id="claimOffer" type="button">
+          Claim my 20% off <span aria-hidden="true">↗</span></button
+        ><button class="welcome-decline" id="declineOffer" type="button">
+          Maybe later</button
+        ><small class="welcome-terms"
+          >First order offer. One use per customer in a live store.</small
+        ><span id="welcomeStatus" class="sr-only" role="status"></span>
+      </div>
+    </dialog>
+  </body>
+</html>
